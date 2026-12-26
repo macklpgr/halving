@@ -1,0 +1,74 @@
+== points.py
+31 points: 18633 convex hexagons, 0 convex heptagons
+  no division into two sets without a convex hexagon, by a SAT solver
+  the same by a search: 10260 sets of 16 points without a convex hexagon, none of 17,
+  and none of them has a complement without a convex hexagon
+  four sets without a convex hexagon contain each point twice
+  control: without any one of the points there is a division
+32 points: 21833 convex hexagons, 0 convex heptagons
+  a set without a convex hexagon has weight at most 483 of 967
+  a set without a convex hexagon has weight at most 4765 of 9542
+  a random one of 31 such sets contains each point with probability 4765/9542
+  control: with equal weights the largest weight is 16 of 32
+(G) holds
+(H) largest weights 271 and 271 of 543
+(I) largest weight 271
+  control: without the condition on pentagons it is 284
+m = 2: 33 points, largest polygon 7, a good subset has weight at most 542 of 1086
+m = 3: 34 points, largest polygon 8, a good subset has weight at most 813 of 1629
+the divisions of the last proposition
+  16 points: divided into four sets without a convex 4-gon
+  31 points: divided into four sets without a convex 5-gon
+  32 points: divided into four sets without a convex 5-gon
+== clusters.py
+first family
+  0 supported: 6 of size 3, 6 of size 4
+  1 supported: 7 of size 4, 14 of size 5, 14 of size 6, 3 of size 7
+  2 supported: 9 of size 5, 29 of size 6, 27 of size 7
+  (A) to (D) hold, and no colouring of the sides gives both colours to all 19 sets
+  control: without the first of them there are 128 such colourings
+  4 words leave no largest polygon. Excess (1, t, t^2): (0,0,0) (4,2,0) (8,4,0) (4,2,0) (0,0,0) (0,0,0) (0,0,0) (0,0,0)
+  in the four sets every polygon has at most 5 corners
+  t = 0: 51 points, largest polygon 7, also in one colour in 20 random colourings
+  t = 1: 175 points, largest polygon 9, also in one colour in 3 random colourings
+second family
+  0 supported: 4 of size 3, 4 of size 4, 1 of size 5
+  1 supported: 13 of size 5, 19 of size 6, 8 of size 7
+  2 supported: 9 of size 6, 27 of size 7, 31 of size 8
+  (A) to (D) hold, and no colouring of the sides gives both colours to all 17 sets
+  control: without the first of them there are 224 such colourings
+  3 words leave no largest polygon. Excess (1, t, t^2): (4,2,0) (6,8,2) (0,0,0) (0,0,0) (10,4,0) (8,8,2) (0,0,0) (4,2,0)
+  in the four sets every polygon has at most 6 corners
+  t = 0: 102 points, largest polygon 8, also in one colour in 20 random colourings
+51 points of the repository: 117390 convex 7-gons, 0 convex 8-gons
+  no division into two sets without a convex 7-gon, by a SAT solver
+  control: without any one of the eight clusters there is a division
+without ten of them: 41 points, 17058 convex 7-gons, 0 convex 8-gons
+  no division into two sets without a convex 7-gon, with a checked refutation
+  control: without any one of the 41 points there is a division
+== formulas.py
+9: 2950 clauses, unsatisfiable
+10: 6514 clauses, unsatisfiable
+11: 13147 clauses, unsatisfiable
+12: 24661 clauses, unsatisfiable
+15q7: control: 117217 clauses, satisfiable without those of type (4)
+15s5: control: 116579 clauses, satisfiable without those of type (4)
+15p3.4: 116562 clauses, unsatisfiable
+15p5.7: 116631 clauses, unsatisfiable
+15p6.9: 116735 clauses, unsatisfiable
+== compare.py
+In all 58 cases the two formulas are equivalent.
+  control: the formula 15q4 is not equivalent to 15q3 or 15q5
+Real sets without convex hexagons occur in 28 cases, other real sets in all the rest
+  but 15p6.7 and 15p6.8, which describe no point set. 78 of them satisfy all clauses of
+  both programs, except those that they may violate.
+The 16 points satisfy all clauses of both programs for n = 16.
+  control: with two points exchanged they do not: True
+== attack.py
+60000 random proofs: the accepted ones all belong to formulas that cannot be satisfied
+The refutations for 16 and 31 points are accepted.
+  rejected: each of them for the formula of the other
+  rejected: any one of the 350 clauses that are used is missing
+  rejected: no empty clause
+  rejected: only the empty clause
+  rejected: any one hint is missing
