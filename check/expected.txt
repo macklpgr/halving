@@ -1,0 +1,129 @@
+== halving.py
+16 points, 341 convex 5-gons through every point, none larger
+  739 sets of 8 points without such a polygon, none larger
+  none of them has an allowed complement
+  refutation of 683 clauses replayed, 140 added clauses
+  four classes without a convex 4-gon
+  control: the first 15 points alone can be split
+31 points, 18633 convex 6-gons through every point, none larger
+  10260 sets of 16 points without such a polygon, none larger
+  none of them has an allowed complement
+  refutation of 37267 clauses replayed, 1828 added clauses
+  four classes without a convex 5-gon
+  control: every 30 of the points can be split
+  four sets without a convex hexagon contain every point exactly twice
+== fractional.py
+32 points, 21833 convex 6-gons through every point, none larger
+  weights of total 967: a set without a convex hexagon weighs at most 483
+  weights of total 9542: a set without a convex hexagon weighs at most 4765
+  a random choice between 31 such sets contains every point with probability 4765/9542
+  four classes without a convex 5-gon
+  control: with point 6 as well, the first of them contains a convex hexagon
+  control: with equal weights the largest such set has 16 points, exactly half
+== chain.py
+right of the line: [16, 26, 27, 28, 29, 30, 31, 32]
+only one convex hexagon has no point on the left: [24, 27, 29, 30, 31, 32]
+no convex hexagon consists of point 24 and points on the left
+1025 convex pentagons consist of point 24 and points on the left
+total weight 543, at most 271 with one point of the arc, at most 271 with more
+control: without the condition on pentagons the second bound fails
+m = 2: 33 points, one largest polygon with 7 corners, 6 for all points on the left
+       good subsets weigh at most 542 of 1086
+m = 3: 34 points, one largest polygon with 8 corners, 6 for all points on the left
+m = 5: 36 points, one largest polygon with 10 corners, 6 for all points on the left
+== families.py
+k = 8, 10, 12, ...
+  0 supported: 6 of size 3, 6 of size 4
+  1 supported: 7 of size 4, 14 of size 5, 14 of size 6, 3 of size 7
+  2 supported: 9 of size 5, 29 of size 6, 27 of size 7
+  19 rows, no colouring of the sides avoids them all. Without the last row, 32 do
+  4 words keep each point with probability at least 1/2 for all sizes. The excess is
+    0, 2t+4, 4t+8, 2t+4, 0, 0, 0, 0
+  four classes in which polygons have at most two corners less
+  51 points with integer coordinates: all triples turn as they should,
+  the largest convex polygon has 7 corners, also in one colour in 200 random colourings
+k = 9, 11, 13, ...
+  0 supported: 4 of size 3, 4 of size 4, 1 of size 5
+  1 supported: 13 of size 5, 19 of size 6, 8 of size 7
+  2 supported: 9 of size 6, 27 of size 7, 31 of size 8
+  17 rows, no colouring of the sides avoids them all. Without the last row, 96 do
+  3 words keep each point with probability at least 1/2 for all sizes. The excess is
+    2t+4, 2t^2+8t+6, 0, 0, 4t+10, 2t^2+8t+8, 0, 2t+4
+  four classes in which polygons have at most two corners less
+  102 points with integer coordinates: all triples turn as they should,
+  the largest convex polygon has 8 corners, also in one colour in 200 random colourings
+control: the second family has polygons with more than 7 corners (a larger polygon)
+== minimum.py
+9	n=9	186	2112	735639294742012003ec9c04c24d31fa4b3d38bd11afc3a3a0a6014d2ee5d257
+10	n=10	340	4584	f6648e4729584ee70ef566905d878cfc1075a86578f47a4ece9edc0961cb9773
+11	n=11	587	9159	d3eb92066a4fe55289790ff3e4c1db6a3f7e2f05830b12323fcbf60086816dbf
+12	n=12	962	17073	62116fc41a29ea48b5f969042780e453ae50a7a2c0d98b85a20c173d9c7bcfff
+13	n=13	1513	30012	b8ac2da7437633e9fba86fa83dd7b3b2e5a6ce99e0f78af28ff3699a74e2885d
+14	n=14	2294	50065	2d39cc5ce16ba7fdc70891b134cdc4962f9cfdecc5fc664715d634e741b2137d
+15q2	n=15 h=4 q=2	3368	79532	0f108ce21d4af4420ec03219ed04a7907c88f24e5bd70850156f8c391d3f7994
+15q3	n=15 h=4 q=3	3368	79534	a01e27772b764f1c5d5064fd3a2e4992b4d22336e65e58733188c823750dbcae
+15q4	n=15 h=4 q=4	3368	79554	1943d058c46223d4ee55375fdac0c781a6ba825bcc94587faa90686fa84ce85b
+15q5	n=15 h=4 q=5	3368	79642	1ac9c889209f2192f4cdd87315a98f735e0d940b97e01448c17d60a85c7130fa
+15q6	n=15 h=4 q=6	3368	79862	37ee4aa6e8e6adc2892e80e607b1038be6e5dbbdd812fab53fe8f054f0fc40e8
+15q7	n=15 h=4 q=7	3368	80192	8b1bf77621f152a674dd20ab12eaa250f7ee8ec1854da5ceab56648f21535b39
+15p2.3	n=15 h=5 q=2 r=3	3368	79544	6006ec079a4a2deb5f7b41032b1fd047c27872cb24a90df77914075e90a3c380
+15p2.4	n=15 h=5 q=2 r=4	3368	79544	232b66ca7717a3af2ce4a90d624d65d72d7507d6b1c886dbd195cc2b5dfab94b
+15p2.5	n=15 h=5 q=2 r=5	3368	79544	5aae7b42876ce274921e12a6342eb405440e36424fe56edbbc72783d896f9153
+15p2.6	n=15 h=5 q=2 r=6	3368	79544	4eac65a4d52c6f2f490b01205ecd738d2a425d82d4edc0bee534f74d98507b5d
+15p2.7	n=15 h=5 q=2 r=7	3368	79544	97df757688f58a9cf5f2c5f29796066da38a7d1707e57dd02d853bda6447cae3
+15p2.8	n=15 h=5 q=2 r=8	3368	79544	3b5e30c50f206ac2f3825e59139e5ff6521e21bed34b670b65d79e6abeffb9c4
+15p2.9	n=15 h=5 q=2 r=9	3368	79544	d70df42752ff8517ec7718f6155f380d8c013c5e3d77b83a5a20983f543c99de
+15p2.10	n=15 h=5 q=2 r=10	3368	79544	325ac0a8f7d339225f036462422aff16a4670410145e0b4bc6a000a07446f243
+15p2.11	n=15 h=5 q=2 r=11	3368	79544	e34e0a90229cefc680fa1c856059c971df9730fff804c1d071f1db1cb35ac2bc
+15p2.12	n=15 h=5 q=2 r=12	3368	79544	82127cba4aeeb9fb7166607ce7224699d5482d10422ca373079daf7fcd3f9fd6
+15p2.13	n=15 h=5 q=2 r=13	3374	79562	d59d77b662c1802dd35834190ac0d6d3b30ecf6f17f92019c18b6979c1dbb42c
+15p3.4	n=15 h=5 q=3 r=4	3368	79547	2988bd2db5ec119511b98e1dc876d97949192da2ffadc638e56930e42d5a17ba
+15p3.5	n=15 h=5 q=3 r=5	3368	79547	abbd4baec0ec602a80cf2e6d3c6018022fa035dd39e832f280406a0c0ca4bd71
+15p3.6	n=15 h=5 q=3 r=6	3368	79547	9ffb2a174877e029f2538993660bf301d2dc02528893c26ad430bcb6a1c2eb63
+15p3.7	n=15 h=5 q=3 r=7	3368	79547	873dde0996e83462fa34c4a93ff77993037227d8428bc777ad8d60459ed7558b
+15p3.8	n=15 h=5 q=3 r=8	3368	79547	156ce520e22d34875fda1d4d45763930d9181ec74273c7f5f8ac6652c8df68c2
+15p3.9	n=15 h=5 q=3 r=9	3368	79547	1231a1d2a0b9b20d0045f721508901d40dcbcaa03be0fa544dd6a89ebf447b84
+15p3.10	n=15 h=5 q=3 r=10	3368	79547	04f765702ffe56862b731d17c2d48a9e227f4f5e41a946bdf2ba154f2841fe00
+15p3.11	n=15 h=5 q=3 r=11	3368	79547	1e8d022ff1166e2c0da3d171aecda671834c5e7f535f221ed411129290e923c9
+15p3.12	n=15 h=5 q=3 r=12	3374	79565	3314b75f44f6aa88a84c8ec8a50132c2711de9b75ace9364f4070a5da2801361
+15p4.5	n=15 h=5 q=4 r=5	3368	79574	646f3202351690e7f2cf35dd00fa7e516e483d31013e63d4e7448b006d3cdf12
+15p4.6	n=15 h=5 q=4 r=6	3368	79574	16fa4a722c89380017998190571b015ef16125c1571280e8938c3e899c624fec
+15p4.7	n=15 h=5 q=4 r=7	3368	79574	bccdf2dc4e1bbf9c33694981f3e8cd9c534c389cddba0ccbc9ddb51025c01acc
+15p4.8	n=15 h=5 q=4 r=8	3368	79574	24927231fc321411fa3114d3360b2cdfe599531893b1a21c979bb5e562243c3c
+15p4.9	n=15 h=5 q=4 r=9	3368	79574	43df5514295331ea12c1d2d47da59b6dfb2c26f5cb87fe1e5d99aed6103c39f1
+15p4.10	n=15 h=5 q=4 r=10	3368	79574	bafb805527c1eb583cbb6cee65f6a9547e2cb52d887f4741702fbb244a18a194
+15p4.11	n=15 h=5 q=4 r=11	3374	79592	5b8a61eb8306e628308168cd79e823d1958281977984c26a9951efd791f5bf58
+15p5.6	n=15 h=5 q=5 r=6	3368	79679	56cfc1b30b8affce7afe8b05d976cb282b4ee94e9d2a9060f2d235961089bf9f
+15p5.7	n=15 h=5 q=5 r=7	3368	79679	476665035cd65499329def217bd9537dc1ab2098b47cce397f1838d2be567e7e
+15p5.8	n=15 h=5 q=5 r=8	3368	79679	cd3b1c5077711cbed841261d17b5766da35fd01b7ec024460df286b3b5a120ba
+15p5.9	n=15 h=5 q=5 r=9	3368	79679	622b7b6d0eccb233e64cb6c6a3050e91b89ee5d578db50c501218e055b84c88e
+15p5.10	n=15 h=5 q=5 r=10	3374	79697	15f38dcac95645839fc629d09c666303a01261f062a0c2246d16729d951dd3ca
+15p6.7	n=15 h=5 q=6 r=7	3368	79904	1fa76286e619ee816ed430f1c8708647e94746a0435b471734f02303e8a65780
+15p6.8	n=15 h=5 q=6 r=8	3368	79904	2d310bf36c2ed962f394ce897bd9d6240105bfc3b95073e90da177e6ebb59f72
+15p6.9	n=15 h=5 q=6 r=9	3374	79922	19a1e98e6436f7c4d5354b188ea5c0b45bd650b5fb4a3ca992a27da795fefc07
+15s0	n=15 h=3 N=0 A=p1 B=p14	3368	79542	451f602a4f68385d87b086269da19a9fb2b721409f34bcee439007b4fa5afddd
+15s1	n=15 h=3 N=1 A=p1 B=p14	3368	79542	c3460df8a7922189a5506df613fd74d2dc5ddd535a405313ba02ed511398f3b3
+15s2	n=15 h=3 N=2 A=p1 B=p14	3368	79542	077ef9829452d3843fabeae3e8d2081f8a29664e2b3bbc3663fba209ef75ec63
+15s3	n=15 h=3 N=3 A=p1 B=p14	3368	79542	3256a1f8878f016a45209d3329b9f10e3168e8ce0f76ae59d4f86596e4a731d2
+15s4	n=15 h=3 N=4 A=p1 B=p14	3368	79542	ef63aece6db7664d4ddcdd2ff232c3fae97b6613cd4d41f46387bb3aa6feabe3
+15s5	n=15 h=3 N=5 A=p1 B=p14	3368	79542	91e0fa929f6ad8ad554f8d4ea859962a0a1305df83eb1a4654bbf17073875c54
+15c1	n=15 h=3 N=1 A=p14 B=p1	3368	79542	ed6c3db6cdc39fbee8cd4c50810ec21b4b2d2d4838e9fb596bc4528d16f2500e
+15c2	n=15 h=3 N=2 A=p14 B=p1	3368	79542	bc822d3b0de20973be3e1ca21e87fa035d2223f0d3e17459fb2d010c8c0f2d76
+15c3	n=15 h=3 N=3 A=p14 B=p1	3368	79542	3a1f56b58621901ff089bc281fcbaaaab6159df98ff3ba672b762705953f7dab
+15c4	n=15 h=3 N=4 A=p14 B=p1	3368	79542	afd108e72e258dbbd8cead8dbe97965d063949c1689c0c61298a1cbacf7305e2
+15c5	n=15 h=3 N=5 A=p14 B=p1	3368	79542	a9806efe5646107789de15780af2595a8d11dd5dfc2e5855773ba25b9666b3b1
+58 formulas
+== minimum_controls.py
+The 16 points satisfy every clause of the formula for 16 points.
+2016 real sets of 15 points all belong to one of the cases.
+They pass the comparison with the mirror image where it is used. If it were used in
+every case, it would exclude 5 sets with 3 corners, 90 with 4 and 299 with 5.
+In 29 cases a real set satisfies all clauses but some about splittings:
+  15q2 15q3 15q4 15q5 15q6 15p2.7 15p2.8 15p2.9 15p2.10 15p2.11 15p2.12 15p2.13 15p3.8 15p3.9 15p3.10 15p3.11 15p3.12 15p4.8 15p4.9 15p4.10 15p4.11 15p5.9 15p5.10 15s1 15s2 15c1 15c2 15c3 15c5
+1500 random sets belong to 35 cases, among them 11 of the 11 with three corners.
+A wrong numbering violates the formula.
+Rejected, the last line is missing: the empty clause is missing.
+Rejected, the last line has no hints: no contradiction.
+Rejected, the first line is the empty clause: a hinted clause is not unit.
+Rejected, a literal is dropped: a hinted clause is not unit.
+The undamaged proof has 140 added clauses.

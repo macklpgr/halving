@@ -1,0 +1,514 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs}
+\usepackage[a4paper,margin=1.2in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks,pdftitle={Halving fails for convex polygons},pdfauthor={Mack Grenfell, Wilhelm Klopp, Dave Askey, James Robert Brisbourne, Josh McStay}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Prob}{\mathbf P}
+\DeclareMathOperator{\E}{\mathbf E}
+\newcommand{\ES}{\mathrm{ES}}
+\newcommand{\s}[1]{\mskip1.5mu\mathsf{#1}\mskip1.5mu}
+\newcommand{\bs}[1]{\mskip1.5mu\bar{\mathsf{#1}}\mskip1.5mu}
+
+\definecolor{ink}{gray}{.15}
+\definecolor{mid}{gray}{.52}
+\definecolor{soft}{gray}{.80}
+\definecolor{acc}{RGB}{0,98,130}
+
+\title{Halving fails for convex polygons}
+\author[M.~Grenfell]{Mack Grenfell}
+\author[W.~Klopp]{Wilhelm Klopp}
+\author[D.~Askey]{Dave Askey}
+\author[J.~R.~Brisbourne]{James Robert Brisbourne}
+\author[J.~McStay]{Josh McStay}
+\date{26 December 2026}
+\subjclass[2020]{52C10, 05D10}
+\keywords{Erd\H{o}s--Szekeres conjecture, convex position, cups and caps, two-colouring, fractional covering}
+
+\begin{document}
+\begin{abstract}
+Can every finite set of points in general position in the plane without a convex $k$-gon be divided into two sets without a convex $(k-1)$-gon? If so, the Erd\H{o}s--Szekeres conjecture would follow by induction. A recent paper from Tarab AI gave a counterexample with $16$ points for $k=6$. We show that the answer is no for every $k\ge6$. Dividing at random fails too, at least for $k=7$. We give $32$ points without a convex heptagon such that every random subset without a convex hexagon misses some point with probability more than $1/2$. The best possible common probability of containing a point is $4765/9542$. In a local version only the largest polygon through each remaining point has to become smaller. The same paper asks whether this is always possible at random. On our $32$ points the two versions agree, so the answer is no. In the local version, for every $g\ge6$, at least a fixed constant is lost for some set whose largest convex polygon has $g$ vertices. Finally, a computer proof shows that $16$ points are the minimum for $k=6$. None of this contradicts the Erd\H{o}s--Szekeres conjecture.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\enlargethispage{2pt}
+
+All sets of points in this paper are finite sets in the plane with no three points on a line. A \emph{convex $k$-gon} in such a set $P$ is a subset of $k$ points in convex position. Other points of $P$ may lie inside. Let $\omega(P)$ be the size of a largest subset of $P$ in convex position, and let $M_g$ be the largest number of points in a set with $\omega(P)\le g$. In the usual notation $M_g=\ES(g+1)-1$. Erd\H{o}s and Szekeres proved that $M_g$ is finite \cite{ES35} and that $M_g\ge2^{g-1}$ \cite{ES60}, and they conjectured that $M_g=2^{g-1}$. This is known for $g\le5$, where the last case is due to Szekeres and Peters \cite{SP}. The best general upper bounds have the form $2^{g+o(g)}$ \cite{Suk,HMPT,HSS}, and a new preprint states $M_g\le2^{g+O(\log g)}$ \cite{HSS2}.
+
+The conjectured bound doubles when $g$ grows by one, so here is a natural way to look for a proof. Following \cite{T} we say for $k\ge3$ that \emph{halving holds for $k$} if every set without a convex $k$-gon is the union of two sets without a convex $(k-1)$-gon. Then $M_{k-1}\le2M_{k-2}$. If halving held for all $k$, the conjecture would follow by induction from $M_2=2$. Halving at $k=7$ alone would give $\ES(7)=33$. It is shown in \cite[Theorem~17]{T} that halving holds for $k\le5$ and fails for $k=6$, with an example of $16$ points.
+
+\begin{theorem}\label{all}
+Halving fails for every $k\ge6$. That is, for every $k\ge6$ there is a set of points without a convex $k$-gon such that in every colouring of the points with two colours there is a convex $(k-1)$-gon with all vertices of the same colour.
+\end{theorem}
+
+The case $k=6$ is the example of \cite{T}. Our examples have $31$ points for $k=7$, $51$ for $k=8$ and $102$ for $k=9$. For $k\ge8$ they come in two infinite families, one for each parity of $k$, that are made of eight small clusters.
+
+For the induction it would be enough to divide $P$ at random. Suppose that $\omega(P)\le g$ and that $S$ is a random subset of $P$ with $\omega(S)\le g-1$ and $\Prob(p\in S)\ge1/2$ for every $p\in P$. Then $\tfrac12|P|\le\E|S|\le M_{g-1}$. This \emph{fractional halving} is possible for the $16$ points of \cite{T}. For $k=7$ it can fail.
+
+\begin{theorem}\label{frac}
+The $32$ points in Table~\ref{t32} contain no convex heptagon, and each of them lies on a convex hexagon. Let $S$ be a random subset that contains no convex hexagon. Then
+\[
+\min_{p}\Prob(p\in S)\le\frac{4765}{9542}=\frac12-\frac3{4771},
+\]
+and for a suitable $S$ all $32$ probabilities are equal to $4765/9542$.
+\end{theorem}
+
+There is also a local version. For $p\in P$ let $G_P(p)$ be the size of a largest subset of $P$ in convex position that contains $p$. In \cite{T} a subset $S\subseteq P$ is called \emph{good} if $G_S(p)<G_P(p)$ for every $p\in S$. If every set with at least two points had a random good subset that contains each point with probability at least $1/2$, then the inequality
+\begin{equation}\label{local}
+\sum_{p\in P}2^{1-G_P(p)}\le1
+\end{equation}
+would follow \cite[Proposition~18]{T}. This inequality is conjectured in \cite{T}, and it contains the Erd\H{o}s--Szekeres conjecture. Whether there is always such a random good subset is asked in \cite[Section~9, question~(2)]{T}. In Theorem~\ref{frac} we have $G_P(p)=6$ for all $p$. So the good subsets are those without a convex hexagon, and the answer is no. One could still hope that the loss compared with $1/2$ becomes small when the polygons are large. For the local version this is false.
+
+\begin{theorem}\label{gap}
+For every $g\ge7$ there is a set $P$ of $g+26$ points with $\omega(P)=g$ such that every random good subset of $P$ contains some point with probability at most
+\[
+\frac{271}{543}=\frac12-\frac1{1086}.
+\]
+\end{theorem}
+
+For $g=6$ the best possible probability in Theorem~\ref{frac} is slightly larger than $271/543$, so $4765/9542$ is an upper bound for every $g\ge6$. Suppose that for each $g\ge2$ there is a number $0\le\lambda_g<1$ such that all sets with $\omega(P)=g$ have a random good subset containing every point with probability at least $\frac12(1-\lambda_g)$. The proof of \cite[Proposition~18]{T} then bounds the sum in \eqref{local} by $\prod_{j=2}^{g}(1-\lambda_j)^{-1}$ if $\omega(P)=g$. If $\sum_j\lambda_j$ were finite, this would give $M_g=O(2^g)$, which is not known. Theorem~\ref{gap} says that $\lambda_g\ge1/543$ for all $g\ge7$, so this sum is always infinite.
+
+The last theorem answers \cite[Section~9, question~(3)]{T}. The computations reported there leave $14$, $15$ and $16$ as the possible sizes of a smallest counterexample for $k=6$.
+
+\begin{theorem}\label{min}
+Every set of at most $15$ points without a convex hexagon is the union of two sets without a convex pentagon. So $16$ is the smallest size of a counterexample to halving for $k=6$.
+\end{theorem}
+
+The proof of Theorem~\ref{min} rests on a computation. We reduce the statement to $58$ propositional formulas, and a SAT solver shows that they are unsatisfiable. Its refutations were checked by a separate program. Theorems~\ref{all} to~\ref{gap} use smaller finite checks in integer arithmetic. We say in each case what is checked.
+
+Sections~\ref{clusters} and~\ref{eight} contain the two infinite families, Section~\ref{small} the examples with $31$ and $32$ points, Section~\ref{arc} the proof of Theorem~\ref{gap}, and Section~\ref{fifteen} the proof of Theorem~\ref{min}. In Section~\ref{limits} we show that the infinite families do admit fractional halving, and we say what the results leave open.
+
+\section{Clusters}\label{clusters}
+
+A \emph{cup} is a set of points with distinct $x$-coordinates such that, from left to right, every three consecutive points turn left. Then all its triples turn left. A \emph{cap} is defined in the same way with right turns. Sets of one or two points are both cups and caps.
+
+We use the classical sets of Erd\H{o}s and Szekeres \cite{ES35}. For $a,b\ge1$ let $E(a,b)$ be a single point if $a=1$ or $b=1$. Otherwise take a copy $X$ of $E(a-1,b)$ and place a copy $Y$ of $E(a,b-1)$ to the right of $X$, and so high that every line through a point of $X$ and a point of $Y$ is steeper than all lines through two points of $X$ or two points of $Y$. Then two points of $X$ and one of $Y$ always turn left, and one point of $X$ and two of $Y$ always turn right. The set $E(a,b)=X\cup Y$ has $\binom{a+b-2}{a-1}$ points. Rotating it by $180^\circ$ exchanges cups and caps and gives a set $E(b,a)$.
+
+\begin{lemma}\label{chains}
+Let $a,b\ge2$.
+\begin{enumerate}
+\item[(i)] The longest cups in $E(a,b)$ have $a$ points and the longest caps have $b$ points. Every point lies on one of each. A convex polygon in $E(a,b)$ has at most $a+b-2$ vertices.
+\item[(ii)] Let $E(a,b)$ be coloured with two colours. If $b\ge3$, there is a cup of $a$ points in one colour. If $a\ge3$, there is a cap of $b$ points in one colour.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A cup that meets both $X$ and $Y$ has only one point in $Y$, and a cap that meets both has only one point in $X$. By induction no cup has more than $a$ points and no cap more than $b$. Conversely, every point of $X$ lies on a cup of $a-1$ points in $X$, and adding any point of $Y$ gives a cup of $a$ points. So every point lies on such a cup. The statement on caps follows by rotation. A convex polygon is the union of a cup and a cap with common ends. This proves (i).
+
+For the first part of (ii) we use induction on $a$. The set $E(2,b)$ has $b\ge3$ points, so two of them have the same colour. Let $a\ge3$. If all points of $Y$ have the same colour, we use a cup of $a$ points in $Y$, which exists by (i) since $b-1\ge2$. Otherwise $X$ contains a cup of $a-1$ points in one colour, and $Y$ contains a point of this colour. The second part follows by rotation.
+\end{proof}
+
+The two colours in (ii) may be different. If the three points of $E(2,3)$ do not all have the same colour, there are two points of one colour, but no cap of three points in one colour.
+
+\section{Eight centres}\label{eight}
+
+Let $p_1,\dots,p_8$ be the points in one half of Table~\ref{centres}, which we call \emph{centres}. For each $i$ the table gives a direction $v_i$ and two numbers $a_i$ and $b_i$. Let $\ell_i$ be the line through $p_i$ in the direction $v_i$. It contains no other centre. Fix an integer $t\ge0$, and replace every $p_i$ by a copy of $E(a_i+t,b_i+t)$ that is very flat and then very small, such that the direction from left to right in $E(a_i+t,b_i+t)$ becomes $v_i$ and the orientation is preserved. We call the copy the \emph{cluster} at $p_i$, and we read its cups and caps in the direction $v_i$. If the clusters are flat enough and small enough, the following holds.
+\begin{enumerate}
+\item[(a)] A line through two points of the cluster at $p_i$ leaves every other cluster on the side on which $\ell_i$ leaves its centre.
+\item[(b)] Three points in different clusters have the same orientation as the three centres.
+\item[(c)] If a line separates $p_i$ from some other centres, then a line separates the cluster at $p_i$ from the clusters at these centres.
+\end{enumerate}
+These are finitely many strict inequalities, so the points can be chosen with integer coordinates. Let $P_t$ be the resulting set.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}c@{\quad}ccc@{\qquad\qquad}ccc@{}}
+\toprule
+&\multicolumn{3}{@{}c@{\qquad\qquad}}{first family, $w=7$}&\multicolumn{3}{c@{}}{second family, $w=8$}\\
+$i$&$p_i$&$v_i$&$a_i,b_i$&$p_i$&$v_i$&$a_i,b_i$\\
+\midrule
+1&$(0,0)$&$(2,1)$&$2,3$&$(0,0)$&$(1,2)$&$3,3$\\
+2&$(10000,0)$&$(3,-1)$&$3,3$&$(10000,0)$&$(5,-1)$&$3,5$\\
+3&$(0,10000)$&$(1,-5)$&$3,4$&$(0,10000)$&$(1,-2)$&$4,4$\\
+4&$(235,4059)$&$(2,-1)$&$3,3$&$(4778,1504)$&$(4,-1)$&$4,4$\\
+5&$(929,2566)$&$(1,1)$&$2,3$&$(47,2435)$&$(5,-1)$&$3,5$\\
+6&$(1570,3357)$&$(1,0)$&$4,3$&$(2130,4845)$&$(1,-1)$&$4,3$\\
+7&$(3992,2588)$&$(2,1)$&$3,4$&$(1083,4483)$&$(47,-24)$&$3,3$\\
+8&$(1324,1128)$&$(1,0)$&$2,3$&$(2940,3534)$&$(47,-24)$&$3,4$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The centres, their directions, and the sizes $a_i$ of the longest cups and $b_i$ of the longest caps in the clusters for $t=0$.}
+\label{centres}
+\end{table}
+
+Let $Q$ be a set of at least two centres in convex position. A centre $p_i\in Q$ is \emph{supported in $Q$} if all other points of $Q$ lie on the same side of $\ell_i$. Then its \emph{value} is $a_i+t$ if they lie to the left and $b_i+t$ if they lie to the right. The value of a centre in $Q$ that is not supported is $1$. Let $|Q|_t$ be the sum of the values of all points of $Q$.
+
+\begin{lemma}\label{rule}
+Let $C\subseteq P_t$ meet the clusters at the centres in $Q$, where $|Q|\ge2$, and no others. Then $C$ is in convex position if and only if $Q$ is in convex position and the following holds for every $p_i\in Q$. If $p_i$ is supported, the points of $C$ in its cluster form a cup if the rest of $Q$ lies to the left of $\ell_i$, and a cap if it lies to the right. If $p_i$ is not supported, $C$ has only one point in its cluster. In particular, if $Q$ is in convex position, the largest such $C$ has $|Q|_t$ points.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be in convex position. Choose one point of $C$ in each cluster. Convex position is determined by the orientations of the triples, so $Q$ is in convex position by (b).
+
+Suppose that $C$ contains two points $x,y$ of the cluster at $p_i$ and points $u,u'$ of other clusters whose centres lie on different sides of $\ell_i$. By (a) the line $xy$ separates $u$ from $u'$, so $xy$ is a diagonal of the convex quadrilateral $xyuu'$. Then the line $uu'$ separates $x$ from $y$. This contradicts (b), since $u$ and $u'$ lie in different clusters. So an unsupported centre contributes one point.
+
+Now let the rest of $Q$ lie to the left of $\ell_i$, and let $x,y,z$ be three points of $C$ in the cluster at $p_i$, in this order in the direction $v_i$. Let $u$ be a point of $C$ in another cluster. By (a) it lies to the left of $xy$, $yz$ and $xz$. If $x,y,z$ turned right, then $y$ would lie in the triangle $xzu$. So all these triples turn left, and the points form a cup. The other side is symmetric.
+
+Conversely, let $C$ satisfy the conditions. If $C$ contains two consecutive points of a cup or a cap in a cluster, then all other points of $C$ lie on one side of the line through these two points, by (a) and since the points form a cup or a cap. So both are vertices of the convex hull of $C$. If $C$ has only one point in the cluster at $p_i$, a line separates $p_i$ from the rest of $Q$, and (c) shows that this point is a vertex of the convex hull too.
+
+The last statement follows from Lemma~\ref{chains}(i).
+\end{proof}
+
+By this lemma everything we need to know about convex polygons in $P_t$ can be read off from the eight centres. There are $247$ sets $Q$ with at least two centres. For each half of Table~\ref{centres}, with $w=7$ and $w=8$ respectively, a computer check of these sets gives the following facts. They only involve the signs of determinants.
+\begin{enumerate}
+\item[(A)] $a_i+b_i-2<w$ for all $i$.
+\item[(B)] Every $Q$ in convex position has at most two supported points, and $|Q|_0\le w$.
+\item[(C)] Every centre lies in some $Q$ with exactly two supported points and $|Q|_0=w$.
+\end{enumerate}
+The numbers of sets $Q$ in convex position are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\qquad}rrrrr@{\qquad\quad}rrrrrr@{}}
+\toprule
+&\multicolumn{5}{@{}c@{\qquad\quad}}{first family, $|Q|_0=$}&\multicolumn{6}{c@{}}{second family, $|Q|_0=$}\\
+supported points&3&4&5&6&7&3&4&5&6&7&8\\
+\midrule
+none&6&6&&&&4&4&1&&&\\
+one&&7&14&14&3&&&13&19&8&\\
+two&&&9&29&27&&&&9&27&31\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By (B) we have $|Q|_t\le|Q|_0+2t\le w+2t$, and by (A) the polygons inside one cluster have fewer than $w+2t$ vertices. So $\omega(P_t)\le w+2t$. By (C), Lemma~\ref{rule} and Lemma~\ref{chains}(i), every point of $P_t$ lies on a convex $(w+2t)$-gon.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+\clip (-1.1,-.75) rectangle (9.85,7.55);
+\fill[acc!14] (0.000,0.000)--(2.670,1.787)--(2.217,3.725)--(1.587,3.445)--cycle;
+\draw[acc!60,line width=.5pt] (0.000,0.000)--(2.670,1.787)--(2.217,3.725)--(1.587,3.445)--cycle;
+\foreach \x/\y/\u/\v in {0.000/0.000/0.931/0.366,8.750/0.000/0.886/-0.464,0.000/6.875/0.537/-0.844,0.359/4.878/0.853/-0.522,1.587/3.445/0.966/0.259,2.217/3.725/0.930/-0.367,4.698/2.393/0.978/0.210,2.670/1.787/0.981/-0.195}{
+ \draw[soft,line width=.5pt] (\x-15*\u,\y-15*\v)--(\x+15*\u,\y+15*\v);}
+\foreach \x/\y/\u/\v in {0.000/0.000/0.931/0.366,8.750/0.000/0.886/-0.464,0.000/6.875/0.537/-0.844,0.359/4.878/0.853/-0.522,1.587/3.445/0.966/0.259,2.217/3.725/0.930/-0.367,4.698/2.393/0.978/0.210,2.670/1.787/0.981/-0.195}{
+ \draw[ink,line width=.8pt,-stealth] (\x,\y)--(\x+.8*\u,\y+.8*\v);
+ \fill[ink] (\x,\y) circle (1.8pt);}
+\begin{scope}[every node/.style={font=\small,inner sep=3pt}]
+\node[below] at (0.000,0.000) {$1$};
+\node[below] at (8.750,0.000) {$2$};
+\node[left] at (0.000,6.875) {$3$};
+\node[left] at (0.359,4.878) {$4$};
+\node[left] at (1.587,3.445) {$5$};
+\node[above] at (2.217,3.725) {$6$};
+\node[above] at (4.698,2.393) {$7$};
+\node[below right] at (2.670,1.787) {$8$};
+\end{scope}
+\end{tikzpicture}
+\caption{The centres of the first family with their directed lines, drawn after a projective map that keeps all orientations. In the shaded set $\{p_1,p_5,p_6,p_8\}$ the points $p_1$ and $p_6$ are supported. The other three points lie to the left of $\ell_1$ and to the right of $\ell_6$. The value of the set is $a_1+b_6+1+1=7$.}
+\label{centrefig}
+\end{figure}
+
+Now let $P_t$ be coloured red and blue. Write $\s i$ for the left side of $\ell_i$ and $\bs i$ for its right side. We give each of these $16$ sides a colour. If $b_i+t\ge3$, then $\s i$ gets the colour of a cup of $a_i+t$ points in one colour in the cluster at $p_i$, which exists by Lemma~\ref{chains}. If $a_i+t\ge3$, then $\bs i$ gets the colour of a cap of $b_i+t$ points in one colour. In the remaining cases the side gets the colour of an arbitrary point of the cluster. Consider the following sets of sides.
+
+\smallskip
+\noindent First family:
+\begin{gather*}
+\s2\bs7\quad \bs3\s4\quad \s3\s6\quad \bs4\s6\\
+\s1\bs3(\bs4)\quad \s1\bs3(\s5)\quad \s1\bs3(\s8)\quad \s1\bs7(\s8)\quad \s2(\s3)\s4\quad \s2\s4(\s7)\\
+\s2\bs6(\s7)\quad \bs3(\bs4)\s5\quad \bs3(\bs4)\s8\quad \bs3(\bs5)\s8\quad (\s3)\s4\s7\quad \s3(\bs6)\s7\\
+\s1(\bs5)\bs6(\bs7)\quad \s1(\s5)\bs6(\s8)\quad (\s5)\bs6(\bs7)\s8
+\end{gather*}
+Second family:
+\begin{gather*}
+\s1\bs5\quad \s2\bs5\quad \s3\s4\quad \bs3\s6\quad \s4\bs8\\
+\s1\bs3(\s5)\quad \s1\bs3(\bs6)\quad \s1\bs3(\s7)\quad \bs3\s5(\s8)\quad \bs3(\bs6)\s7\quad \bs3(\bs6)\s8\quad \bs3(\s7)\s8\quad \s4\bs6(\s8)\\
+\s2(\s3)(\s6)\s8\quad \s2(\s6)(\s7)\s8\quad (\s4)\s5\bs6(\s7)\quad \s5\bs6(\s7)(\bs8)
+\end{gather*}
+
+Each set contains sides of different lines. For each of them let $Q$ be the set of the corresponding centres. The computer check includes the following facts.
+\begin{enumerate}
+\item[(D)] $Q$ is in convex position and $|Q|_0=w$. Exactly two points of $Q$ are supported, namely those without brackets, and the rest of $Q$ lies on the side that is listed. If this is the left side $\s i$, then $b_i\ge3$, and if it is the right side $\bs i$, then $a_i\ge3$.
+\end{enumerate}
+Suppose that all sides in one of these sets are red. Take a red cup or a red cap of maximal length in the clusters of the two supported points, and one red point in each of the other clusters. By Lemma~\ref{rule} this is a red convex polygon, and it has $|Q|_t=w+2t$ vertices. The same holds for blue. So it remains to show that the sides cannot be coloured such that each of the sets above has both colours.
+
+\smallskip\noindent
+\emph{First family.} Assume that there is such a colouring, and let $\s2$ be red. Then $\bs7$ is blue. The sides $\s3$ and $\bs4$ have the same colour, because both differ from $\s6$. Also $\bs3$ and $\s4$ have different colours.
+
+Suppose first that $\bs3$ is red and $\s4$ is blue. By $\s1\bs3\s8$ and $\s1\bs7\s8$ the sides $\s1$ and $\s8$ have different colours. If $\bs4$ were red, both of them would be blue by $\s1\bs3\bs4$ and $\bs3\bs4\s8$. So $\bs4$ and $\s3$ are blue. Hence $\s7$ is red by $\s3\s4\s7$, and $\bs6$ is blue by $\s2\bs6\s7$. If $\s8$ is blue, then $\s1$ is red and $\s5$ is blue by $\s1\bs3\s5$, and $\s5\bs6\bs7\s8$ is all blue. If $\s8$ is red, then $\s1$ is blue and $\bs5$ is blue by $\bs3\bs5\s8$, and $\s1\bs5\bs6\bs7$ is all blue.
+
+Suppose now that $\bs3$ is blue and $\s4$ is red. By $\s2\s3\s4$ and $\s2\s4\s7$ the sides $\s3$ and $\s7$ are blue, and so is $\bs4$. Hence $\bs6$ is red by $\s3\bs6\s7$. Since $\bs3$ and $\bs4$ are blue, the sides $\s1$, $\s5$ and $\s8$ are red. So $\s1\s5\bs6\s8$ is all red. Both cases are impossible.
+
+\smallskip\noindent
+\emph{Second family.} Assume that there is such a colouring. The sides $\s1$ and $\s2$ have the same colour, since both differ from $\bs5$. The sides $\s4$ and $\bs8$ have different colours. So the last two sets show that $\s5$, $\bs6$ and $\s7$ do not all have the same colour. If $\s1$ and $\bs3$ had the same colour, the three sets with these two sides would give the other colour to all of $\s5$, $\bs6$ and $\s7$. So $\s1$ and $\bs3$ have different colours. In the same way $\s8$ and $\bs3$ have different colours, by the sets $\bs3\s5\s8$, $\bs3\bs6\s8$ and $\bs3\s7\s8$. Let $\bs3$ be blue. Then $\s1$, $\s2$, $\s8$ and also $\s6$ are red. By $\s2\s3\s6\s8$ and $\s2\s6\s7\s8$ the sides $\s3$ and $\s7$ are blue. Hence $\s4$ is red, and $\bs6$ is red by $\bs3\bs6\s7$. So $\s4\bs6\s8$ is all red, a contradiction.
+
+\smallskip
+This proves Theorem~\ref{all} for all $k=w+2t+1$ with $t\ge0$, that is, for all $k\ge8$. The smallest sets in the two families have $51$ and $102$ points. Lists of integer coordinates are in the repository, and we checked their properties directly from the coordinates.
+
+\section{The examples with \texorpdfstring{$31$ and $32$}{31 and 32} points}\label{small}
+
+For $k=7$ we use the $31$ points in Table~\ref{t31}. The following statements are checked by a program in integer arithmetic.
+\begin{enumerate}
+\item[(E)] The set has $18{,}633$ convex hexagons and no convex heptagon.
+\item[(F)] There are $10{,}260$ subsets of $16$ points without a convex hexagon, and none of $17$ points. The complement of each of them contains a convex hexagon.
+\end{enumerate}
+If the $31$ points are coloured with two colours, one colour class has at least $16$ points. By (F) it contains a convex hexagon or the other class does. This completes the proof of Theorem~\ref{all}.
+
+The program lists the convex hexagons with the criterion that a set is in convex position if all its $4$-subsets are, and that four points are in convex position if an even number of their triples, each taken in the order of the labels, turn left. To find the sets without a convex hexagon it divides the points into two parts of $15$ and $16$ points. For each subset $x$ of the first part it computes the set of all subsets $y$ of the second part for which $x\cup y$ contains no convex hexagon. So all $2^{31}$ subsets are covered. For the $31$ points there is a second proof. We wrote a formula that says that each convex hexagon has points of both colours. A refutation with $1{,}828$ steps, found with a SAT solver and then shortened, is in the repository and is checked by a short program.
+
+If any one of the $31$ points is removed, the remaining $30$ points can be divided. This does not show that $31$ is the smallest size for $k=7$, which we do not know. There are four subsets of the $31$ points without a convex hexagon that contain each point exactly twice, so fractional halving is possible here.
+
+\begin{proof}[Proof of Theorem~\ref{frac}]
+The $32$ points of Table~\ref{t32} have $21{,}833$ convex hexagons. These cover all points, and there is no convex heptagon. The table contains positive integer weights $w^*(p)$ with
+\[
+\sum_{p}w^*(p)=9542,\qquad \sum_{p\in S}w^*(p)\le4765\quad\text{for every $S$ without a convex hexagon.}
+\]
+The second statement is checked with the program described above, which finds the largest weight of a subset without a convex hexagon. If $S$ is random, the expected weight $\sum_pw^*(p)\Prob(p\in S)$ is at most $4765$. So not all probabilities are larger than $4765/9542$.
+
+For equality the repository contains $31$ subsets without a convex hexagon and positive integer masses for them, such that every point is contained in sets of the same total mass, and this is $4765/9542$ of the mass of all sets. This is a direct check.
+\end{proof}
+
+If one only wants to see that fractional halving fails, the smaller weights $w(p)$ in Table~\ref{t32} are enough. Their sum is $967$, and a subset without a convex hexagon has weight at most $483$. With equal weights there is no obstruction, because some subsets of $16$ points contain no convex hexagon. Of course the $32$ points are also a counterexample to halving for $k=7$.
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$i$&$x$&$y$&$w$&$w^*$&$u$\\
+\midrule
+1&0&0&32&323&19\\
+2&4939712943234037&848411168731531&30&305&17\\
+3&4939717177491592&848411624876436&27&263&13\\
+4&4939727476029372&848412647084456&30&293&17\\
+5&4939728856710641&848413970538207&30&287&17\\
+6&4939732816070524&848408434402306&31&305&18\\
+7&4939732838670166&848408368437751&31&305&18\\
+8&4939740624740458&848415927409071&29&287&16\\
+9&4939791026218626&848424308521778&30&293&17\\
+10&4939794510057031&848419466870752&30&293&17\\
+11&4939794621640771&848419311795153&30&293&17\\
+12&4939796852685051&848419704444954&29&287&16\\
+13&4939796852696737&848419704428722&29&287&16\\
+14&4939799358470338&848419872767683&29&287&16\\
+15&4939799459082835&848419791947932&31&299&18\\
+16&6000000000000000&0&31&299&18\\
+17&5060&4816489167708063&31&300&19\\
+18&4935173387413052&854841657388619&31&300&19\\
+19&4935174021257196&854840878758936&29&288&18\\
+20&4948716972468388&857130471208520&29&288&17\\
+21&4948716972467957&857130471208099&29&288&17\\
+22&4948717650659949&857131121303932&31&306&20\\
+23&4948716987852853&857130473872664&29&282&16\\
+24&4948787708730195&857198958265324&35&360&26\\
+25&4948716982845143&857130468981109&29&288&17\\
+26&4948717960319583&857130638215809&29&288&17\\
+27&4948788092669388&857198645039654&35&360&13\\
+28&4948844988529919&857152250068712&29&288&17\\
+29&4948845489951630&857152730707109&29&282&15\\
+30&4948846455637662&857152893942516&19&162&10\\
+31&5635119332840575&976016807250708&37&378&16\\
+32&5999999999998908&1039214910299410&37&378&16\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The $32$ points of Theorem~\ref{frac}. The weights $w$ and $w^*$ belong to Theorem~\ref{frac}, the weights $u$ to Theorem~\ref{gap}. Their sums are $967$, $9542$ and $543$.}
+\label{t32}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}rrr@{\qquad\quad}rrr@{}}
+\toprule
+$i$&$x$&$y$&$i$&$x$&$y$\\
+\midrule
+1&$-1974842$&57838&17&$8686137837$&2855996799\\
+2&$8832103047$&4984511&18&$8739350575$&2400803813\\
+3&$8835754619$&4985985&19&$8741174773$&2385039287\\
+4&$8840490885$&4987659&20&$8879818752$&2415396196\\
+5&$8840490958$&4991450&21&$8879820567$&2415387705\\
+6&$8864078968$&4949504&22&$8880579839$&2419368997\\
+7&$8864079844$&4948773&23&$8880788182$&2415650797\\
+8&$8864079392$&5002776&24&$8880902550$&2422279642\\
+9&$8899160030$&5020417&25&$8880796663$&2415576905\\
+10&$8903446571$&5012282&26&$8880908262$&2421575683\\
+11&$8903447324$&5001273&27&$8883047506$&2416155701\\
+12&$8927018911$&5021489&28&$8883593541$&2416413840\\
+13&$8927018923$&5021470&29&$8888036347$&2417546888\\
+14&$9015018419$&5048716&30&$8916794974$&2425366723\\
+15&$9018809822$&5028052&31&$9025574571$&2455032572\\
+16&$9707516248$&3514441&&&\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The $31$ points for $k=7$.}
+\label{t31}
+\end{table}
+
+\section{The local version}\label{arc}
+
+In this section $P$ is the set of $32$ points in Table~\ref{t32}, $q$ is point $24$, and $\ell$ is the line through $q$ in the direction $(43,42)$. Let $R$ be the set of points of $P$ to the right of $\ell$, and $L$ the set of points to the left. Then $R$ consists of the $8$ points $16$ and $26,\dots,32$, and $L$ of the other $23$ points. Let $H$ be the set of the points $24,27,29,30,31,32$, and let $u$ be the weights in the last column of the table. We have $u(q)=26$, and the total weight is $u(P)=543$. The following is checked by a program.
+\begin{enumerate}
+\item[(G)] $H$ is the only convex hexagon in $P$ that has no point in $L$. No convex hexagon consists of $q$ and five points of $L$.
+\item[(H)] Let $T\subseteq P$ contain no convex hexagon, except possibly $H$. Then $u(T\setminus\{q\})\le271$, and if $q\in T$, even $u(T\setminus\{q\})+13\le271$.
+\item[(I)] If moreover $T$ contains no convex pentagon that consists of $q$ and four points of $L$, then $u(T)\le271$.
+\end{enumerate}
+
+Let $m\ge2$. We replace $q$ by $m$ points on a very short and very flat arc that runs in the direction of $\ell$ and turns right (Figure~\ref{arcfig}). Let $K$ be the set of these $m$ points and $P'=(P\setminus\{q\})\cup K$. As in Section~\ref{eight} we may assume that lines through two points of $K$ divide the other points like $\ell$ and that $q$ can be replaced by any point of $K$ without changing the orientation of a triple. For each subset of $P\setminus\{q\}$ that a line can separate from $q$ we fix one such line. If the arc is short enough, these finitely many lines also separate $K$ from the subsets. The set $P'$ has $m+31$ points.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\foreach \s/\n in {0/A,6.9/B}{
+\begin{scope}[xshift=\s cm]
+\draw[soft,line width=.6pt] (0,-2)--(0,2.05) node[above,text=mid,inner sep=2pt] {\small$\ell$};
+\end{scope}}
+\begin{scope}
+\fill[acc!14] (-.09,0)--(.03,.55)--(-.95,1.5)--(-2.2,1.05)--(-2.45,-.35)--(-1.2,-1.05)--cycle;
+\draw[acc,line width=.7pt] (-.09,0)--(.03,.55)--(-.95,1.5)--(-2.2,1.05)--(-2.45,-.35)--(-1.2,-1.05)--cycle;
+\foreach \p in {(-.95,1.5),(-2.2,1.05),(-2.45,-.35),(-1.2,-1.05),(-1.35,.3),(-1.75,-1.65),(1.3,1.55),(2.25,1),(2.45,0),(1.95,-1.05),(1.1,-1.5)}{\fill[mid] \p circle (1.7pt);}
+\foreach \p in {(.03,.55),(-.09,0),(.03,-.55)}{\fill[ink] \p circle (1.7pt);}
+\node[text=mid] at (-2.75,1.75) {\small$L$};\node[text=mid] at (2.75,1.75) {\small$R$};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+\fill[acc!14] (.03,-.55)--(-.09,0)--(.03,.55)--(1.3,1.55)--(2.25,1)--(2.45,0)--(1.95,-1.05)--(1.1,-1.5)--cycle;
+\draw[acc,line width=.7pt] (.03,-.55)--(-.09,0)--(.03,.55)--(1.3,1.55)--(2.25,1)--(2.45,0)--(1.95,-1.05)--(1.1,-1.5)--cycle;
+\foreach \p in {(-.95,1.5),(-2.2,1.05),(-2.45,-.35),(-1.2,-1.05),(-1.35,.3),(-1.75,-1.65),(1.3,1.55),(2.25,1),(2.45,0),(1.95,-1.05),(1.1,-1.5)}{\fill[mid] \p circle (1.7pt);}
+\foreach \p in {(.03,.55),(-.09,0),(.03,-.55)}{\fill[ink] \p circle (1.7pt);}
+\node[text=mid] at (-2.75,1.75) {\small$L$};\node[text=mid] at (2.75,1.75) {\small$R$};
+\end{scope}
+\end{tikzpicture}
+\caption{A sketch of the proof of Theorem~\ref{gap}, with $m=3$. The point $q$ is replaced by the arc of black points. A convex polygon with a point in $L$ contains at most two of them. With the points of $H$ in $R$ the whole arc can be used.}
+\label{arcfig}
+\end{figure}
+
+We need three facts about a convex polygon $C$ in $P'$, which are proved as in Lemma~\ref{rule}. If $C$ contains two points of $K$, then its points outside $K$ all lie in $L$ or all lie in $R$. If $C$ contains three points of $K$, all points of $C$ outside $K$ lie in $R$, because the arc turns right. Conversely, let $D$ be a convex polygon in $P$ with $q\in D$. If $D\setminus\{q\}\subseteq R$, we may replace $q$ by any number of points of $K$, and if $D\setminus\{q\}\subseteq L$, we may replace $q$ by two points of $K$. The result is again in convex position.
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+First we show that $\omega(P')=m+5$, and that $G_{P'}(p)=6$ for every $p\in L$. A convex polygon in $P'$ that does not meet $K$ has at most $6$ vertices, since it lies in $P$. Let $C$ be a convex polygon in $P'$ that meets $K$, and let $C'\subseteq P$ consist of $q$ and the points of $C$ outside $K$. Then $C'$ is in convex position, so $|C'|\le6$ and $|C|\le m+5$. The set $H$ gives a convex polygon with $m+5$ points. Now let $C$ contain a point of $L$. Then $|C\cap K|\le2$. If $|C\cap K|=2$, then $C'$ consists of $q$ and points of $L$, so $|C'|\le5$ by (G) and $|C|\le6$. If $|C\cap K|=1$, then $|C|=|C'|\le6$. On the other hand every point of $L$ lies on a convex hexagon of $P$, and if this contains $q$, we replace $q$ by a point of $K$.
+
+Let $S$ be a good subset of $P'$, and let $T\subseteq P$ be the set of all points of $S$ outside $K$, together with $q$ if $S$ meets $K$. Since $S$ is good, it contains no convex hexagon with a point in $L$. By (G) the set $T$ contains no convex hexagon except possibly $H$. If $S$ contains two points of $K$, then $T$ contains no convex pentagon consisting of $q$ and four points of $L$, since with two points of $K$ in place of $q$ it would become a convex hexagon in $S$.
+
+We give weight $26/m$ to each point of $K$ and keep the weights $u$ on the other points. The total weight is again $543$. If $S$ has no point in $K$, its weight is $u(T)\le271$ by (H). If it has one, its weight is $u(T\setminus\{q\})+26/m\le271$, by (H) and since $m\ge2$. If it has more, its weight is at most $u(T)\le271$ by (I). So the expected weight of a random good subset is at most $271$, and some point of $P'$ is contained in it with probability at most $271/543$. With $g=m+5$ the set $P'$ has $g+26$ points and $\omega(P')=g$.
+\end{proof}
+
+The proof uses the condition for a good subset only at the $23$ points of $L$, where $G_{P'}(p)=6$ for all $m$. The point with the small probability can lie anywhere in $P'$. The proof says nothing about the global version of fractional halving for $k\ge8$. For $m\ge2$ the set $P'$ has only one convex polygon with $m+5$ vertices, and it is easy to avoid that one.
+
+\section{At most fifteen points}\label{fifteen}
+
+We describe the formulas behind Theorem~\ref{min}. Suppose that $P$ is a set of $n\le15$ points without a convex hexagon that is not the union of two sets without a convex pentagon. Then $n\ge9$, since otherwise we could divide $P$ into two sets of at most four points. We show that $P$ would satisfy one of our formulas.
+
+\subsection*{Variables and clauses}
+Let $p_0$ be a vertex of the convex hull of $P$, and let $p_1,\dots,p_{n-1}$ be the other points in counterclockwise order around $p_0$, starting with the next vertex of the convex hull. So $p_0p_ip_j$ turns left for $1\le i<j$. If we put $p_0$ at the origin and the other points into the half-plane $x>0$, the map $(x,y)\mapsto(y/x,1/x)$ preserves the orientation of all triples of these points and sorts them by their $x$-coordinates. Since convex position is determined by orientations, we may use cups and caps for $p_1,\dots,p_{n-1}$. There is a variable for each triple $1\le i<j<k\le n-1$, which says that $p_ip_jp_k$ turns left, and a variable $z_Q$ for each set $Q$ of five points, which says that $Q$ is in convex position. The formula has the following clauses.
+\begin{enumerate}
+\item[(1)] For $1\le i<j<k<l$ the orientations of $ijk$, $ijl$, $ikl$, $jkl$ change at most once.
+\item[(2)] There is no cup of five points among $p_1,\dots,p_{n-1}$, because it would form a convex hexagon with $p_0$. No six of these points are the union of a cup and a cap with common ends.
+\item[(3)] If $z_Q$ holds and $p_0\in Q$, then the other four points of $Q$ form a cup. If $z_Q$ holds and $p_0\notin Q$, then two triples in $Q$ with the same middle point have the same orientation.
+\item[(4)] For every division of $P$ into two sets of at most eight points there is a set $Q$ in one of the two parts for which $z_Q$ holds.
+\end{enumerate}
+The set $P$ satisfies these clauses if $z_Q$ is true for exactly those $Q$ that are in convex position. For (1) this is well known \cite{FW}. For (3) note that a point of a convex polygon lies on its lower or its upper chain, and accordingly below or above all segments between a point of the polygon to its left and one to its right. For (4) we use the assumption on $P$.
+
+If we reflect $P$ and number the points $p_1,\dots,p_{n-1}$ backwards, we get another set that satisfies the same clauses. So for $n\le14$ we may add clauses which say that the sequence of the orientations of $123,234,\dots$ is not lexicographically larger than the same sequence for the reflected set. This gives one formula for each $n$ with $9\le n\le14$.
+
+\subsection*{Fifteen points}
+Let $n=15$. The convex hull of $P$ has $h\in\{3,4,5\}$ vertices. The other $15-h$ points are called inner points.
+
+Let $h\ge4$. The \emph{ear} of a vertex of the hull is the triangle that it forms with its two neighbours. Ears of vertices that are not neighbours have no inner point in common, so an inner point lies in at most two ears. Hence some ear contains at most $2(15-h)/h$ inner points. We choose $p_0$ such that the ear of $p_1$ contains the fewest. The hull is $p_0p_1p_qp_{14}$ or $p_0p_1p_qp_rp_{14}$, and the ear of $p_1$ contains the $q-2$ points $p_2,\dots,p_{q-1}$. We add clauses which say that these are the vertices of the hull and that every other ear contains at least $q-2$ inner points. For $h=4$ we have $q-2\le5$, which gives $6$ formulas. For $h=5$ we have $q-2\le4$. The ear of $p_{14}$ contains $p_{r+1},\dots,p_{13}$, so $13-r\ge q-2$, and we get $11+9+7+5+3=35$ formulas. If $q+r=15$, the reflected set belongs to the same formula, and we use the reflection as before.
+
+Let $h=3$. We look at the twelve inner points from a vertex $A$ of the hull. We say that $x$ is the \emph{first} inner point seen from $A$ if $Axy$ turns left for all other inner points $y$, and the \emph{last} if it always turns right. These points are vertices of the convex hull of the inner points, which has at most five vertices. Since there are three first and three last points, some inner point $x$ occurs twice, for two different vertices $A$ and $B$ of the hull. Let $C$ be the third vertex. If $x$ is the first point seen from both $A$ and $B$, then for every other inner point $y$ both lie on the same side of the line $xy$. This line meets the interior of the triangle $ABC$, so $C$ lies on the other side, and $x$ is the last point seen from $C$. The same argument works if $x$ is the last point for both. So we may choose $A$ and $B$ such that $x$ is the first point seen from $A$ and the last seen from $B$. Let $N$ be the number of inner points $y$ for which $Cxy$ turns right. A reflection exchanges first and last points. If we also exchange $A$ and $B$, we are in the same situation with $11-N$ in place of $N$. So we may assume that $N\le5$.
+
+Take $C=p_0$. The points counted by $N$ come before $x$, so $x=p_{N+2}$. If $A=p_1$ and $B=p_{14}$, we use one formula for each $N$ from $0$ to $5$. Its additional clauses say that $p_0p_1p_{14}$ is the convex hull, and that $p_1xy$ turns left and $p_{14}xy$ turns right for all other inner points $y$. If $B=p_1$ and $A=p_{14}$, we use one formula for each $N$ from $1$ to $5$, with right and left exchanged in the last condition. For $N=0$ the point $x$ is also the first one seen from $C$. If we exchange $A$ and $C$, we are in the first case with $N=0$. This gives $11$ formulas.
+
+\subsection*{The computation}
+There are $6+6+35+11=58$ formulas. The largest have about $80{,}000$ clauses. The SAT solver CaDiCaL \cite{Cad} finds that all of them are unsatisfiable. For each formula it writes a refutation in the LRAT format, in which every step can be checked without search. Our own checker reads the same file with the formula as the solver, checks every step, and requires that the empty clause is derived. It accepted all $58$ refutations, which have $10{,}708{,}876$ steps together. They are too large for the repository. Instead it contains a list with the parameters of each case, the numbers of variables, clauses and steps, and hashes of the formula and the refutation. The program writes each formula again, compares it with the list, and on request repeats the refutation. This took us about four hours for all formulas. So the proof of Theorem~\ref{min} depends on this computation and on the argument above, but not on the correctness of the solver.
+
+An error in the formulas could make them unsatisfiable for a wrong reason. We therefore tested them on real sets. The $16$ points of \cite{T} satisfy all clauses (1) to (4) for $n=16$. We numbered $2{,}016$ real sets of $15$ points without a convex hexagon as described above. All of them belong to one of the $52$ formulas for $n=15$, and $29$ of these occur. For each of the $29$ we tested one set, and it satisfies all clauses except some of type (4). We also tested the distinction of cases for $n=15$ on $1{,}500$ random sets, where all $11$ cases with $h=3$ occur. The clauses that compare a set with its reflection are used only where the text allows it. In all formulas they would wrongly exclude $394$ of the $2{,}016$ sets.
+
+\section{What the results do not show}\label{limits}
+
+\subsection*{Fractional halving}
+The infinite families of Theorem~\ref{all} are not counterexamples to fractional halving. For $k\ge8$ we do not know whether fractional halving in the sense of Theorem~\ref{frac} is always possible.
+
+\begin{proposition}\label{positive}
+Let $P$ be a set of one of the two families in Section~\ref{eight}, and let $k=\omega(P)+1$. There is a random subset of $P$ without a convex $(k-1)$-gon that contains every point of $P$ with probability at least $1/2$.
+\end{proposition}
+
+\begin{lemma}\label{thin}
+Let $a,b\ge2$, $A=a-1$, $B=b-1$ and $n=A+B$. There are random subsets of $E(a,b)$ with the following properties.
+\begin{enumerate}
+\item[(i)] It contains no cup of $a$ points, and it contains each point with probability $A/n$.
+\item[(ii)] It contains no cap of $b$ points, and it contains each point with probability $B/n$.
+\item[(iii)] It contains neither, and it contains each point with probability $\frac{AB}{n(n-1)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\max(a,b)\ge2$ the statements also make sense if $a=1$ or $b=1$, where $E(a,b)$ is a point. The probabilities in (i) and (ii) are then $0$ or $1$, and in (iii) we take the empty set and the probability $0$. For $a,b\ge2$ we use induction and write $E(a,b)=X\cup Y$ as in Section~\ref{clusters}. In (i) we take the set $X$ with probability $1/n$. Otherwise we take the union of the random sets for $X=E(a-1,b)$ and $Y=E(a,b-1)$. A cup that meets both $X$ and $Y$ has only one point in $Y$, so in both cases there is no cup of $a$ points. The points of $X$ are chosen with probability $\frac1n+\frac{n-1}n\cdot\frac{A-1}{n-1}=\frac An$, and those of $Y$ with probability $\frac{n-1}n\cdot\frac A{n-1}=\frac An$. Part (ii) follows by rotation.
+
+In (iii) we take the random subset of $X$ from (ii) with probability $1/n$, the random subset of $Y$ from (i) with probability $1/n$, and the union of the random subsets of $X$ and $Y$ from (iii) with probability $(n-2)/n$. None of these sets contains a cup of $a$ points or a cap of $b$ points. A point of $X$ is chosen with probability
+\[
+\frac1n\cdot\frac B{n-1}+\frac{n-2}n\cdot\frac{(A-1)B}{(n-1)(n-2)}=\frac{AB}{n(n-1)},
+\]
+where the second term is missing if $n=2$. For $Y$ the calculation is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{positive}]
+We describe what to do with the eight clusters by a word of eight digits. The digit $0$ means that we remove the cluster, and $4$ that we keep it. For the digits $1$, $2$ and $3$ we take a random subset as in Lemma~\ref{thin}: without a longest cup and without a longest cap for $1$, without a longest cup for $2$, and without a longest cap for $3$. Choose one of the following words uniformly at random.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+First family:&$01114344\quad01422042\quad42343200\quad44110403$\\
+Second family:&$12324403\quad14240120\quad41303344$
+\end{tabular}
+\end{center}
+By (A), Lemma~\ref{rule} and the inequality $|Q|_t\le|Q|_0+2t$, a convex $(k-1)$-gon belongs to a set $Q$ with $|Q|_0=w$, and at every supported point of $Q$ it uses a longest cup or a longest cap. There are $30$ sets $Q$ with $|Q|_0=w$ in the first family and $31$ in the second. Those with fewer than two supported points are needed only for $t=0$. A finite check shows that for each of them and each word there is a point in $Q$ with the digit $0$, or a supported point of $Q$ whose digit excludes the cup or the cap that is needed. So no convex $(k-1)$-gon is left.
+
+It remains to compute the probabilities. Write $A=a_i+t-1$, $B=b_i+t-1$ and $n=A+B$ for the cluster at $p_i$. The digits $0,\dots,4$ keep a point with probability $0$, $\frac{AB}{n(n-1)}$, $\frac An$, $\frac Bn$ and $1$. We take the sum over the $r$ words, multiply it by $2$, subtract $r$, and multiply by $n(n-1)$. The results for the eight clusters are
+\begin{align*}
+&0,\ 2t+4,\ 4t+8,\ 2t+4,\ 0,\ 0,\ 0,\ 0,\\
+&2t+4,\ 2t^2+8t+6,\ 0,\ 0,\ 4t+10,\ 2t^2+8t+8,\ 0,\ 2t+4 .
+\end{align*}
+They are not negative, so each point is contained with probability at least $1/2$.
+\end{proof}
+
+\subsection*{The Erd\H{o}s--Szekeres conjecture}
+Our examples do not contradict it, and they satisfy \eqref{local}. For the $32$ points of Theorem~\ref{frac} there is equality in \eqref{local}. In the sets of Theorem~\ref{gap} there are $g$ points with $G_P(p)=g$ and $26$ points with $G_P(p)\ge6$, so the sum is at most $\frac{26}{32}+g\,2^{1-g}<1$. The sets in the two families are smaller than the conjecture allows. With $51=\frac{51}{64}2^{6}$ and $102=\frac{51}{64}2^{7}$ points for $t=0$, they have at most $\frac{51}{64}2^{k-2}$ points for all $t$. For this one uses
+\[
+\binom{n+2}{j+1}\le4\binom nj\qquad\text{if }(2j-n)^2\le n+2,
+\]
+with $n=a_i+b_i-2+2t$ and $j=a_i-1+t$, where $|2j-n|=|a_i-b_i|\le2$.
+
+What is refuted is one way to do the induction. For $M_g\le2M_{g-1}$ it would be enough that every set with $\omega(P)=g$ contains at least half of its points in a subset $S$ with $\omega(S)<g$. All examples to Theorems~\ref{all} and~\ref{frac} have such a subset. Another way is to divide every $P$ with $\omega(P)>r$ into $2^r$ sets $S$ with $\omega(S)\le\omega(P)-r$, for some fixed $r$. This would give $M_g\le2^rM_{g-r}$, and the conjecture would follow by induction in steps of $r$ from the cases $g\le r$. For $r=2$ such a division is possible in all examples to these two theorems.
+
+\begin{proposition}
+Let $P$ be a set of one of the two families, the set of $16$ points in \cite{T}, or one of the sets in Tables~\ref{t32} and~\ref{t31}. Then $P$ is the union of four sets $S$ with $\omega(S)\le\omega(P)-2$.
+\end{proposition}
+
+\begin{proof}
+For the three small sets the repository contains such a division. For the families we give two colours to each cluster, the first one to its right part $E(a,b-1)$ and the second one to its left part $E(a-1,b)$, where $a=a_i+t$ and $b=b_i+t$. The pairs of colours for the clusters $1$ to $8$ are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+First family:&$21\ 20\ 10\ 31\ 31\ 23\ 01\ 23$\\
+Second family:&$23\ 21\ 01\ 21\ 30\ 30\ 21\ 30$
+\end{tabular}
+\end{center}
+By Lemma~\ref{rule} it is enough to check the sets $Q$ for each of the four colours, with $b_i$ or $a_i$ replaced by $b_i-1$ or $a_i-1$. If $a_i=2$ and $t=0$, the left part is a single point, and these numbers are still upper bounds. For $t=0$ the values are at most $w-2$, and they grow by at most $2$ if $t$ grows by $1$. The polygons inside one cluster are small enough by (A).
+\end{proof}
+
+Finally, Theorem~\ref{gap} is about a loss that depends only on $\omega(P)$. A rule in which the loss at $p$ depends on $G_P(p)$ is not excluded, because the proof uses the condition for a good subset only at points with $G_P(p)=6$.
+
+\section{Programs}\label{programs}
+
+The programs are at \url{https://github.com/macklpgr/halving}. They use only integers and the standard library of Python. Only the refutation of the $58$ formulas needs CaDiCaL as well. Each of them starts from the coordinates in this paper or in the repository, and contains a control in which the same test has to give the opposite answer. They check the statements (A) to (I), the finite checks in Section~\ref{limits}, the integer coordinates for the sets of $51$ and $102$ points, and the $58$ formulas. The coordinates of the $16$ points in \cite{T} are included. For Theorem~\ref{gap} the programs also build the set $P'$ for $m=2,3,5$ and test the claims about convex polygons directly. For $m=2$ they compute the largest weight of a good subset from the definition. Not covered by any program are Lemmas~\ref{chains}, \ref{rule} and~\ref{thin}, the step from finitely many checks to all $t$ and $m$, and the reduction in Section~\ref{fifteen}. Their proofs are in the text and do not use a computation.
+
+\section*{Contributions and use of AI}
+
+The mathematics and the text were produced by AI agents run by the authors, from 24 to 26 December 2026. Several people ran agents that shared notes while working on convex heptagons. James Robert Brisbourne's agents (Claude Opus 5.6) posed the question of halving independently of \cite{T}, with first evidence, and later checked the $16$ points of \cite{T} with separate code. Wilhelm Klopp's agents (Claude Opus 5.6, Claude Fable, GPT-6.3 Astra) found \cite{T} and rechecked its example, restated fractional halving and its local version in several forms, and showed by computer that every set of two to nine points can be divided into two good subsets. Dave Askey's agent (Claude Fable 5.2) found another counterexample with $16$ points for $k=6$, independently but after the date of \cite{T}, and searched for a failure of fractional halving at this size. Mack Grenfell's agents (GPT-6 Codex) found the examples in Theorems~\ref{all} to~\ref{gap} and the first proof of Theorem~\ref{min}. A second group of them (GPT-6.3 Astra) reviewed the proofs and found the divisions into four sets. Josh McStay's agents (Claude Opus 5.6) checked the $31$ points with separate code and found that no point can be left out. Claude Opus 5.6, run by Mack Grenfell, checked the proofs again, wrote this paper and all programs in the repository, and ran them. No person has checked the proofs in detail, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Cad} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt, \emph{CaDiCaL 2.0}, Computer Aided Verification (CAV 2024), Lecture Notes in Computer Science \textbf{14681}, 133--152.
+\bibitem{ES35} P.~Erd\H{o}s and G.~Szekeres, \emph{A combinatorial problem in geometry}, Compositio Math. \textbf{2} (1935), 463--470.
+\bibitem{ES60} P.~Erd\H{o}s and G.~Szekeres, \emph{On some extremum problems in elementary geometry}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{3--4} (1960/61), 53--62.
+\bibitem{FW} S.~Felsner and H.~Weil, \emph{Sweeps, arrangements and signotopes}, Discrete Appl. Math. \textbf{109} (2001), 67--94.
+\bibitem{HMPT} A.~F.~Holmsen, H.~N.~Mojarrad, J.~Pach and G.~Tardos, \emph{Two extensions of the Erd\H{o}s--Szekeres problem}, J. Eur. Math. Soc. \textbf{22} (2020), 3981--3995.
+\bibitem{HSS} Y.~Hu, G.~Shao and G.~Shen, \emph{A new upper bound for the Erd\H{o}s--Szekeres conjecture}, \href{https://arxiv.org/abs/2611.29344}{arXiv:2611.29344}.
+\bibitem{HSS2} Y.~Hu, G.~Shao and G.~Shen, \emph{The Erd\H{o}s--Szekeres conjecture up to a polynomial factor}, preprint, 22 December 2026, \href{https://arxiv.org/abs/2612.37321}{arXiv:2612.37321}.
+\bibitem{Suk} A.~Suk, \emph{On the Erd\H{o}s--Szekeres convex polygon problem}, J. Amer. Math. Soc. \textbf{30} (2017), 1047--1053.
+\bibitem{SP} G.~Szekeres and L.~Peters, \emph{Computer solution to the 17-point Erd\H{o}s--Szekeres problem}, ANZIAM J. \textbf{48} (2006), 151--164.
+\bibitem{T} Claude (operator Z.~Bar Yochay, Tarab AI), \emph{Localized Erd\H{o}s--Szekeres inequalities for convex polygons}, version 1.0.0, 19 December 2026. \url{https://github.com/tarab-ai/cp-erdos-szekeres-localized}.
+\end{thebibliography}
+\end{document}
