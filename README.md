@@ -11,7 +11,7 @@ This fails for k = 6, as [a recent paper from Tarab AI](https://github.com/tarab
 
 None of this contradicts the Erdős–Szekeres conjecture, and all our examples satisfy it. The infinite families can be halved at random, and we do not know whether that is always possible for k ≥ 8. In the third result only one polygon in each set has g corners, so it says nothing about avoiding the largest polygons of the whole set.
 
-- [The paper](paper/main.pdf) ([source](paper/main.tex))
+- The paper: [hexagon:2612.08913](https://hexagonmath.org/2612.08913), [PDF](paper/main.pdf), [source](paper/main.tex)
 - [The programs](check), with their [output](check/expected.txt) and the [coordinates](check/data)
 
 ## Check it yourself
